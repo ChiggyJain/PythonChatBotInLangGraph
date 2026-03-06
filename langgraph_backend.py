@@ -47,45 +47,4 @@ graph.add_edge('chat_node', END)
 # compile the graph
 chatbot = graph.compile(checkpointer=checkpointer)
 
-# execute the graph
-initial_state = {
-    "messages" : [
-        HumanMessage(
-            content="What is the capital of India?"
-        )
-    ]
-}
-# final_state = chatbot.invoke(initial_state)
-# print(f"Final state: {final_state}\n")
-
-thread_id = '1'
-while True:
-    user_message = input('Type here: ')
-    print(f"User Message: {user_message}\n")
-    if user_message.strip().lower() in ["exit", "quit", "bye"]:
-        break
-    initial_state = {
-        "messages" : [
-            HumanMessage(
-                content=user_message 
-            )
-        ]
-    }
-    config = {
-        "configurable" : {
-            "thread_id" : thread_id
-        }
-    }
-    final_state = chatbot.invoke(initial_state, config=config)
-    print(f"AI Response: {final_state['messages'][-1].content}\n")
-    
-
-
-
-
-
-
-
-
-
 
