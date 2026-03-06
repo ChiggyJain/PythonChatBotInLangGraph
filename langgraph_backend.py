@@ -47,4 +47,3 @@ graph.add_edge('chat_node', END)
 # compile the graph
 chatbot = graph.compile(checkpointer=checkpointer)
 
-
