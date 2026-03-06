@@ -53,7 +53,7 @@ if st.sidebar.button("New Chat"):
     reset_chat()
 st.sidebar.header("My Conversations")
 # st.sidebar.text(st.session_state['thread_id'])
-for eachChatThreadId in st.session_state['chat_threads']:
+for eachChatThreadId in st.session_state['chat_threads'][::]:
     if st.sidebar.button(str(eachChatThreadId)):
         st.session_state['message_history'] = []
         st.session_state['thread_id'] = eachChatThreadId
