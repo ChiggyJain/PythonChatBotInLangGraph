@@ -2,7 +2,7 @@
 
 import streamlit as st
 from langgraph_database_backend import chatbot, retreive_all_threads
-from langchain.messages import HumanMessage, AIMessage, SystemMessage
+from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 import uuid
 
 
@@ -92,7 +92,11 @@ if user_input:
     config = {
         "configurable" : {
             "thread_id" : st.session_state['thread_id']
-        }
+        },
+        "metatdata" : {
+            "thread_id" : st.session_state['thread_id']
+        },
+        "run_name" : "chat_turn"
     }
 
     with st.chat_message("assistant"):
@@ -104,11 +108,7 @@ if user_input:
                         content=user_input
                     )]
                 },
-                config={
-                    "configurable" : {
-                        "thread_id" : st.session_state['thread_id']
-                    }
-                },
+                config=config,
                 stream_mode="messages"
             )
         )
